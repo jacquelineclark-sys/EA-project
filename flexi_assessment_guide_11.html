@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flexi Assessments — Strategic Uses Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ea-blue:     #1FA1D2;
+    --ea-blue-2:   #4BB3DA;
+    --ea-blue-3:   #D2ECF5;
+    --ea-pink:     #ED7A9B;
+    --ea-pink-3:   #FBE4EA;
+    --ea-mint:     #09BC8A;
+    --ea-mint-2:   #4EBE9C;
+    --ea-mint-3:   #CFEAE3;
+    --ea-yellow:   #FFC800;
+    --ea-yellow-3: #FFF5CC;
+    --ea-grey:     #6D6E71;
+    --ea-smoke:    #F4F4F4;
+    --ea-white:    #FFFFFF;
+    --ea-dark:     #2B2B2C;
+    --radius:      8px;
+    --font-display: 'Poppins', Arial, sans-serif;
+    --font-body:    'Instrument Sans', Arial, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--ea-smoke);
+    color: var(--ea-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ea-blue);
+    color: var(--ea-white);
+    padding: 52px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-s1 {
+    position: absolute; top: -50px; right: -50px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: var(--ea-mint); opacity: 0.22;
+  }
+  .hero-s2 {
+    position: absolute; bottom: -55px; right: 190px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: var(--ea-yellow); opacity: 0.2;
+  }
+  .hero-s3 {
+    position: absolute; top: 28px; right: 110px;
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--ea-pink); opacity: 0.3;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 660px; }
+
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700; line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ea-white);
+    margin-bottom: 16px;
+  }
+  .hero-sub {
+    font-size: 15px; font-weight: 400; line-height: 1.6;
+    color: rgba(255,255,255,0.84);
+    max-width: 530px; margin-bottom: 28px;
+  }
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .hero-badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 20px; padding: 4px 13px;
+    font-size: 12px; font-weight: 500;
+  }
+  .hero-stat {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border-radius: var(--radius); padding: 9px 18px;
+    font-family: var(--font-display); font-size: 13px; font-weight: 600;
+  }
+  .hero-stat-num { font-size: 24px; font-weight: 700; color: var(--ea-yellow); }
+
+  /* FILTER */
+  .filter-bar {
+    background: var(--ea-white);
+    border-bottom: 1px solid rgba(109,110,113,0.18);
+    padding: 13px 48px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .filter-label {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ea-grey); margin-right: 4px;
+  }
+  .filter-btn {
+    font-family: var(--font-body); font-size: 13px; font-weight: 500;
+    border: 1.5px solid rgba(109,110,113,0.28);
+    background: transparent; border-radius: 20px;
+    padding: 5px 15px; cursor: pointer; color: var(--ea-grey);
+    transition: all 0.17s ease; line-height: 1;
+  }
+  .filter-btn:hover { border-color: var(--ea-blue); color: var(--ea-blue); background: var(--ea-blue-3); }
+  .filter-btn.active { background: var(--ea-blue); border-color: var(--ea-blue); color: var(--ea-white); }
+
+  /* GRID */
+  .grid-wrap { padding: 32px 48px 52px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    gap: 20px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--ea-white);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    padding: 24px 24px 22px;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    animation: cardIn 0.35s ease both;
+  }
+  @keyframes cardIn {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.1); transform: translateY(-2px); }
+
+  .card-bar {
+    position: absolute; top:0; left:0;
+    width: 4px; height: 100%;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .card-blob {
+    position: absolute; top:14px; right:16px;
+    width: 36px; height: 36px; border-radius: 50%; opacity: 0.12;
+  }
+
+  .card-meta { display: flex; align-items: center; gap: 8px; }
+  .card-num {
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--ea-grey);
+  }
+  .card-tag {
+    font-family: var(--font-body);
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 4px; color: var(--ea-white);
+  }
+  .card-tag.on-yellow { color: var(--ea-dark); }
+
+  .card h3 {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 600;
+    line-height: 1.3; letter-spacing: -0.01em;
+    color: var(--ea-dark);
+  }
+  .card p {
+    font-size: 13.5px; font-weight: 400;
+    line-height: 1.6; color: var(--ea-grey); flex: 1;
+  }
+
+  .examples { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+  .ex {
+    font-size: 12.5px; line-height: 1.4;
+    padding: 5px 10px 5px 12px;
+    border-radius: 4px;
+    border-left: 2.5px solid currentColor;
+    background: var(--ea-smoke);
+  }
+
+  .card.hidden { display: none; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ea-dark); color: rgba(255,255,255,0.5);
+    padding: 22px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px;
+    font-size: 13px;
+  }
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 15px; font-weight: 700; color: var(--ea-white);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .footer-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--ea-blue); display: inline-block;
+  }
+
+  @media (max-width: 620px) {
+    .hero, .filter-bar, .grid-wrap, .footer { padding-left: 20px; padding-right: 20px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-s1"></div>
+  <div class="hero-s2"></div>
+  <div class="hero-s3"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Essential Assessment — Strategic Guide</div>
+    <h1>Why Create a<br>Flexi Assessment?</h1>
+    <p class="hero-sub">Flexi Assessments support responsive teaching by allowing assessment to be timely, targeted, and aligned to classroom learning goals.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">Mathematics</span>
+      <span class="hero-badge">MTSS / RTI</span>
+      <span class="hero-badge">Victorian Curriculum</span>
+      <span class="hero-badge">Australian Curriculum</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">12</span> strategic uses for teachers
+    </div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter by</span>
+  <button class="filter-btn active" data-filter="all">All uses</button>
+  <button class="filter-btn" data-filter="formative">Formative</button>
+  <button class="filter-btn" data-filter="differentiation">Adaptive</button>
+  <button class="filter-btn" data-filter="planning">Planning</button>
+  <button class="filter-btn" data-filter="team">Team &amp; Reporting</button>
+  <button class="filter-btn" data-filter="intervention">Intervention</button>
+</div>
+
+<div class="grid-wrap">
+<div class="grid" id="grid">
+
+  <div class="card" data-cats="formative planning">
+    <div class="card-bar" style="background:var(--ea-blue)"></div>
+    <div class="card-blob" style="background:var(--ea-blue)"></div>
+    <div class="card-meta">
+      <span class="card-num">01</span>
+      <span class="card-tag" style="background:var(--ea-blue)">Formative</span>
+    </div>
+    <h3>Target a Specific Teaching Focus</h3>
+    <p>Create an assessment that only includes the exact content descriptors or skills you are currently teaching.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-blue)">Choose specific content descriptors (AC/VC)</div>
+      <div class="ex" style="color:var(--ea-blue)">Choose content below, at, or above grade level</div>
+      <div class="ex" style="color:var(--ea-blue)">Track growth with 2 points in time</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="formative">
+    <div class="card-bar" style="background:var(--ea-mint)"></div>
+    <div class="card-blob" style="background:var(--ea-mint)"></div>
+    <div class="card-meta">
+      <span class="card-num">02</span>
+      <span class="card-tag" style="background:var(--ea-mint)">Formative</span>
+    </div>
+    <h3>Check for Understanding Mid/End of Unit</h3>
+    <p>Short checkpoints to identify misconceptions early and adjust teaching in real time — no need to wait until the end of the unit.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-mint)">Identify misconceptions early</div>
+      <div class="ex" style="color:var(--ea-mint)">Adjust teaching in real time</div>
+      <div class="ex" style="color:var(--ea-mint)">Determine readiness to move on</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="formative planning">
+    <div class="card-bar" style="background:var(--ea-yellow)"></div>
+    <div class="card-blob" style="background:var(--ea-yellow)"></div>
+    <div class="card-meta">
+      <span class="card-num">03</span>
+      <span class="card-tag on-yellow" style="background:var(--ea-yellow)">Formative</span>
+    </div>
+    <h3>Use for Retrieval Practice</h3>
+    <p>Low-stakes retrieval opportunities revisiting previously taught concepts to strengthen long-term retention and support durable learning.</p>
+    <div class="examples">
+      <div class="ex" style="color:#957500">"Last term review" tasks</div>
+      <div class="ex" style="color:#957500">Weekly fluency checks</div>
+      <div class="ex" style="color:#957500">Mixed-skill warm-up and spiral review</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="differentiation intervention">
+    <div class="card-bar" style="background:var(--ea-pink)"></div>
+    <div class="card-blob" style="background:var(--ea-pink)"></div>
+    <div class="card-meta">
+      <span class="card-num">04</span>
+      <span class="card-tag" style="background:var(--ea-pink)">Adaptive</span>
+    </div>
+    <h3>Responsive Teaching</h3>
+    <p>Flexi Assessments support adaptive teaching by enabling teachers to respond to student needs in real time. They provide targeted evidence that helps teachers adjust instruction, group students intentionally, and plan responsive next steps for learning.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-pink)">Responsive Teaching</div>
+      <div class="ex" style="color:var(--ea-pink)">Targeted Support</div>
+      <div class="ex" style="color:var(--ea-pink)">Adjust Instruction</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="team">
+    <div class="card-bar" style="background:var(--ea-blue-2)"></div>
+    <div class="card-blob" style="background:var(--ea-blue-2)"></div>
+    <div class="card-meta">
+      <span class="card-num">05</span>
+      <span class="card-tag" style="background:var(--ea-blue-2)">Reporting</span>
+    </div>
+    <h3>Prepare for Reporting</h3>
+    <p>Gather evidence aligned to what has actually been taught — for achievement standards, reporting comments, moderation, and teacher judgment.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-blue-2)">Achievement standard evidence</div>
+      <div class="ex" style="color:var(--ea-blue-2)">Moderation discussions</div>
+      <div class="ex" style="color:var(--ea-blue-2)">Support teacher judgment</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="planning">
+    <div class="card-bar" style="background:var(--ea-mint-2)"></div>
+    <div class="card-blob" style="background:var(--ea-mint-2)"></div>
+    <div class="card-meta">
+      <span class="card-num">06</span>
+      <span class="card-tag" style="background:var(--ea-mint-2)">Planning</span>
+    </div>
+    <h3>Pre-Assessment Before Teaching</h3>
+    <p>Diagnose before beginning a unit — determine prior knowledge, gaps in understanding, grouping needs, and where to start instruction.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-mint-2)">Gauge prior knowledge</div>
+      <div class="ex" style="color:var(--ea-mint-2)">Surface gaps before teaching begins</div>
+      <div class="ex" style="color:var(--ea-mint-2)">Inform intentional planning</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="team">
+    <div class="card-bar" style="background:var(--ea-blue)"></div>
+    <div class="card-blob" style="background:var(--ea-blue)"></div>
+    <div class="card-meta">
+      <span class="card-num">07</span>
+      <span class="card-tag" style="background:var(--ea-blue)">Team</span>
+    </div>
+    <h3>Create Common Team Assessments</h3>
+    <p>Teaching teams and PLCs collaboratively create shared assessments for consistency across classes, moderation support, and cohort trend analysis.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-blue)">Ensure consistency across classes</div>
+      <div class="ex" style="color:var(--ea-blue)">Compare cohort trends</div>
+      <div class="ex" style="color:var(--ea-blue)">Identify instructional priorities</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="differentiation">
+    <div class="card-bar" style="background:var(--ea-pink)"></div>
+    <div class="card-blob" style="background:var(--ea-pink)"></div>
+    <div class="card-meta">
+      <span class="card-num">08</span>
+      <span class="card-tag" style="background:var(--ea-pink)">Variability</span>
+    </div>
+    <h3>Reduce Cognitive Load</h3>
+    <p>Focused assessments with fewer questions and fewer concepts at a time — supportive for younger learners and those with additional needs. This allows teachers to respond more precisely to learner needs and make informed decisions about grouping, support, and instructional next steps.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-pink)">Younger learners</div>
+      <div class="ex" style="color:var(--ea-pink)">Target Support More Precisely</div>
+      <div class="ex" style="color:var(--ea-pink)">Assessment anxiety support</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="formative planning">
+    <div class="card-bar" style="background:var(--ea-mint)"></div>
+    <div class="card-blob" style="background:var(--ea-mint)"></div>
+    <div class="card-meta">
+      <span class="card-num">09</span>
+      <span class="card-tag" style="background:var(--ea-mint)">Curriculum</span>
+    </div>
+    <h3>Assess Across Mathematics Strands</h3>
+    <p>Supports all Mathematics strands and cross-curricular capabilities — covering number, algebra, measurement, geometry, statistics, and probability in one flexible tool.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-mint)">Number &amp; algebra</div>
+      <div class="ex" style="color:var(--ea-mint)">Measurement &amp; geometry</div>
+      <div class="ex" style="color:var(--ea-mint)">Statistics &amp; probability</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="intervention team">
+    <div class="card-bar" style="background:var(--ea-yellow)"></div>
+    <div class="card-blob" style="background:var(--ea-yellow)"></div>
+    <div class="card-meta">
+      <span class="card-num">10</span>
+      <span class="card-tag on-yellow" style="background:var(--ea-yellow)">Growth</span>
+    </div>
+    <h3>Monitor Growth Over Time</h3>
+    <p>You can use point-in-time 1 (pre) as a post at the end of teaching to CFU. You also have the option to do a follow up POST to show evidence of further growth. Or, measure impact with a pre- and post to begin and end a sequence of teaching.</p>
+    <div class="examples">
+      <div class="ex" style="color:#957500">Check for Understanding</div>
+      <div class="ex" style="color:#957500">Monitor Growth</div>
+      <div class="ex" style="color:#957500">Measure Impact</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="intervention differentiation">
+    <div class="card-bar" style="background:var(--ea-blue-2)"></div>
+    <div class="card-blob" style="background:var(--ea-blue-2)"></div>
+    <div class="card-meta">
+      <span class="card-num">11</span>
+      <span class="card-tag" style="background:var(--ea-blue-2)">MTSS</span>
+    </div>
+    <h3>Support MTSS</h3>
+    <p>Powerful within an MTSS framework — providing quick progress monitoring, targeted skill evidence, and intervention entry and exit data.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-blue-2)">Quick progress monitoring</div>
+      <div class="ex" style="color:var(--ea-blue-2)">Intervention entry / exit data</div>
+      <div class="ex" style="color:var(--ea-blue-2)">Small-group teaching evidence</div>
+    </div>
+  </div>
+
+  <div class="card" data-cats="planning formative team">
+    <div class="card-bar" style="background:var(--ea-mint)"></div>
+    <div class="card-blob" style="background:var(--ea-mint)"></div>
+    <div class="card-meta">
+      <span class="card-num">12</span>
+      <span class="card-tag" style="background:var(--ea-mint)">Agency</span>
+    </div>
+    <h3>Increase Teacher Agency</h3>
+    <p>Teachers aren't locked into a one-size-fits-all model. Flexi Assessments let you respond to your own students, assess with intent, and gather evidence at the right moment.</p>
+    <div class="examples">
+      <div class="ex" style="color:var(--ea-mint)">Assess with intent and purpose</div>
+      <div class="ex" style="color:var(--ea-mint)">Make assessment manageable</div>
+      <div class="ex" style="color:var(--ea-mint)">Respond to your own students</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">
+  <div class="footer-brand">
+    <span class="footer-dot"></span>Essential Assessment
+  </div>
+  <div>Flexi Assessment — Strategic Uses Guide &nbsp;·&nbsp; <strong>12 uses</strong> across teaching, planning &amp; intervention</div>
+</div>
+
+<script>
+  const btns  = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      let delay = 0;
+      cards.forEach(card => {
+        const show = filter === 'all' || (card.dataset.cats || '').includes(filter);
+        card.classList.toggle('hidden', !show);
+        if (show) {
+          card.style.animationDelay = delay + 'ms';
+          card.style.animation = 'none';
+          void card.offsetHeight;
+          card.style.animation = '';
+          delay += 45;
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
